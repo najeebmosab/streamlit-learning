@@ -36,9 +36,13 @@ plt.close(fig)
 
 # ========== TASK 3: START ==========
 # Add a correlation heatmap of the features.
-# 1. Write a header with st.header
-# 2. Create a figure:       fig, ax = plt.subplots(figsize=(9, 6))
-# 3. Draw the heatmap:      sns.heatmap(data[features].corr(), annot=True, ax=ax)
-#                           ax.tick_params(axis="y", rotation=0)
-# 4. Show it on the page:   st.pyplot(fig)
+st.header("3. Feature correlation heatmap")
+
+fig, ax = plt.subplots(figsize=(9, 6))
+sns.heatmap(data[features].corr(), annot=True, ax=ax)
+ax.tick_params(axis="y", rotation=0)
+
+fig.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 # ========== TASK 3: END ==========
