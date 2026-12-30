@@ -22,7 +22,7 @@ epochs = col3.slider("Epochs for ANN", 10, 100, 40, step=10)
 st.header("2. Training")
 if st.button("🚀 Start training", type="primary", width="stretch"):
     # ========== TASK 2A: START ==========
-    # Import RandomForestClassifier from sklearn.ensemble
+    from sklearn.ensemble import RandomForestClassifier
     # ========== TASK 2A: END ==========
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score
