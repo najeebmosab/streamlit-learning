@@ -1,7 +1,0 @@
-streamlit>=1.50
-numpy==1.26.4
-pandas
-matplotlib
-seaborn
-scikit-learn
-tensorflow==2.20.0
