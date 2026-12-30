@@ -9,7 +9,7 @@ init_state()
 
 # ========== TASK 1A: START ==========
 # Change the title of the app
-st.title("📊 Data Classification App")
+st.title("📊 Mosab’s Data Classification Lab")
 # ========== TASK 1A: END ==========
 st.write("Load a table, train several models, predict a new case and compare the results.")
 
