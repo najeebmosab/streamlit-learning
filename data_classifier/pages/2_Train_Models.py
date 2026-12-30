@@ -49,6 +49,7 @@ if st.button("🚀 Start training", type="primary", width="stretch"):
         "Decision Tree": DecisionTreeClassifier(max_depth=4, random_state=42),
         # ========== TASK 2B: START ==========
         # Add one line: "Random Forest": RandomForestClassifier(random_state=42),
+        "Random Forest": RandomForestClassifier(random_state=42),
         # ========== TASK 2B: END ==========
     }
     for name, model in classical.items():
