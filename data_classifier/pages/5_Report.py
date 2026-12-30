@@ -11,11 +11,22 @@ st.title("📄 Final Report")
 need_models()
 
 # ========== TASK 5: START ==========
-# Complete this page.
-# 1. Show the number of rows:   len(st.session_state.data)
-# 2. Make a table (DataFrame) with two columns: "Model" and "Accuracy (%)"
-#    The numbers are in the dictionary st.session_state.accuracies
-# 3. Show the table:            st.dataframe(...)
-# 4. Add a download button:     st.download_button("Download",
-#                                   table.to_csv(index=False), "report.csv")
+st.metric("Number of rows", len(st.session_state.data))
+
+table = pd.DataFrame({
+    "Model": list(st.session_state.accuracies),
+    "Accuracy (%)": [
+        round(accuracy * 100, 2)
+        for accuracy in st.session_state.accuracies.values()
+    ],
+})
+
+st.dataframe(table, hide_index=True)
+
+st.download_button(
+    "Download",
+    table.to_csv(index=False),
+    "report.csv",
+    mime="text/csv",
+)
 # ========== TASK 5: END ==========
