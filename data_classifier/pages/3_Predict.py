@@ -47,11 +47,23 @@ if st.button("🔮 Predict", type="primary", width="stretch"):
     # The list is ready: st.session_state.history
     # Use .append() with a dictionary: "Model", "Prediction", "Confidence (%)"
     # The values are in: model_name, class_names[best], confidence
+ st.session_state.history.append({
+        "Model": model_name,
+        "Prediction": class_names[best],
+        "Confidence (%)": confidence,
+    })
     # ========== TASK 4A: END ==========
 
 # ========== TASK 4B: START ==========
-# Show the history. Use pd.DataFrame(...) and st.dataframe(...)
-# Then add a button that clears it:
-#     st.session_state.history = []
-#     st.rerun()
+st.header("Prediction history")
+
+history_table = pd.DataFrame(
+    st.session_state.history,
+    columns=["Model", "Prediction", "Confidence (%)"]
+)
+st.dataframe(history_table, hide_index=True)
+
+if st.button("Clear history"):
+    st.session_state.history = []
+    st.rerun()
 # ========== TASK 4B: END ==========
